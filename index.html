@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VIT STAYEASY</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+<div class="container">
+<div class="nav-content">
+<div class="logo">
+<i class="fas fa-home"></i>
+    VIT STAYEASY
+</div>
+<div class="nav-links">
+<button class="nav-btn" onclick="showPage('home')">
+<i class="fas fa-home"></i> Home
+                    </button>
+
+<button class="nav-btn" onclick="showPage('browse')">
+<i class="fas fa-building"></i> Browse
+                    </button>
+
+<button class="nav-btn" onclick="showPage('food')">
+<i class="fas fa-utensils"></i> Food
+                    </button>
+
+<div id="authButtons">
+<button class="nav-btn" onclick="showPage('login')">
+<i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+
+<button class="nav-btn" onclick="showPage('register')">
+<i class="fas fa-user-plus"></i> Register
+                        </button>
+
+</div>
+
+<!-- User menu (when logged in) -->
+
+<div id="userMenu" style="display: none;">
+<span id="welcomeText" style="font-weight: 500;"></span>
+<button class="nav-btn" id="dashboardBtn" onclick="showDashboard()">
+<i class="fas fa-tachometer-alt"></i> Dashboard
+                        </button>
+<button class="nav-btn" onclick="logout()">
+<i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</nav>
+
+
+<!-- Home Page -->
+<div class="page active" id="home">
+<section class="hero">
+<div class="container">
+<h1>Find Your Perfect Student Living Space</h1>
+<p>Discover hostels, PGs, flats, and food facilities with authentic student reviews and ratings</p>
+<div class="cta-buttons">
+<button class="cta-btn" onclick="showPage('browse')">
+<i class="fas fa-search"></i> Browse Accommodations
+                    </button>
+<button class="cta-btn secondary" onclick="showPage('food')">
+<i class="fas fa-utensils"></i> Explore Food Options
+                    </button>
+</div>
+</div>
+</section>
+</div>
+
+<!-- Login Page -->
+<div class="page" id="login">
+<div class="container">
+<div class="form-container">
+<h2 class="form-title">Login</h2>
+<form id="loginForm">
+<div class="form-group">
+<label for="loginEmail">Email</label>
+<input id="loginEmail" required="" type="email"/>
+<i class="fas fa-envelope form-icon"></i>
+</div>
+<div class="form-group">
+<label for="loginPassword">Password</label>
+<input id="loginPassword" required="" type="password"/>
+<i class="fas fa-lock form-icon"></i>
+</div>
+<button class="btn" type="submit">
+<i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+</form>
+<p class="form-footer">
+                    Don't have an account? <a href="#" onclick="showPage('register')">Register here</a>
+</p>
+</div>
+</div>
+</div>
+
+<!-- Register Page -->
+<div class="page" id="register">
+<div class="container">
+<div class="form-container">
+<h2 class="form-title">Register</h2>
+<form id="registerForm">
+<div class="form-group">
+<label for="registerName">Full Name</label>
+<input id="registerName" required="" type="text"/>
+<i class="fas fa-user form-icon"></i>
+</div>
+<div class="form-group">
+<label for="registerEmail">Email</label>
+<input id="registerEmail" required="" type="email"/>
+<i class="fas fa-envelope form-icon"></i>
+</div>
+<div class="form-group">
+<label for="registerPhone">Phone Number</label>
+<input id="registerPhone" required="" type="tel"/>
+<i class="fas fa-phone form-icon"></i>
+</div>
+<div class="form-group">
+<label for="registerRole">I am a</label>
+<select id="registerRole" required="">
+<option value="">Select your role</option>
+<option value="student">Student</option>
+<option value="owner">Property/Food Owner</option>
+</select>
+<i class="fas fa-user-tag form-icon"></i>
+</div>
+<div class="form-group">
+<label for="registerPassword">Password</label>
+<input id="registerPassword" required="" type="password"/>
+<i class="fas fa-lock form-icon"></i>
+</div>
+<div class="form-group">
+<label for="registerConfirmPassword">Confirm Password</label>
+<input id="registerConfirmPassword" required="" type="password"/>
+<i class="fas fa-lock form-icon"></i>
+</div>
+<button class="btn" type="submit">
+<i class="fas fa-user-plus"></i> Register
+                    </button>
+</form>
+<p class="form-footer">
+                    Already have an account? <a href="#" onclick="showPage('login')">Login here</a>
+</p>
+</div>
+</div>
+</div>
+
+<!-- Browse Properties Page -->
+
+<div class="page" id="browse">
+<div class="container">
+<h2 class="section-title">Browse Accommodations</h2>
+
+<!-- Filters -->
+<div class="filters-container">
+<div class="filters-row">
+<div class="filter-group">
+<label for="typeFilter">Type</label>
+<select id="typeFilter">
+<option value="">All Types</option>
+<option value="hostel">Hostel</option>
+<option value="pg">PG</option>
+<option value="flat">Flat</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="rentFilter">Max Rent (₹)</label>
+<input id="rentFilter" placeholder="Enter max rent" type="number"/>
+</div>
+<div class="filter-group">
+<label for="ratingFilter">Min Rating</label>
+<select id="ratingFilter">
+<option value="0">Any Rating</option>
+<option value="3">3+ Stars</option>
+<option value="4">4+ Stars</option>
+<option value="5">5 Stars</option>
+</select>
+</div>
+<button class="filter-btn" onclick="filterProperties()">
+<i class="fas fa-filter"></i> Filter
+                    </button>
+</div>
+
+
+<!-- Properties Telegram Button -->
+<button id="telegramBtnProperty" class="telegram-btn">Open Telegram Chat</button>
+
+<!-- Properties Telegram Card -->
+<div id="telegramCardProperty" class="telegram-card">
+  <h3>Chat with us on Telegram!</h3>
+  <p style="font-size: 15px; line-height: 1.6;">
+  <strong>📱 For Students</strong><br>
+  <u>Step 1:</u> Search <strong>@StayEasyVIT_bot</strong> on Telegram and click <em>Start</em>.<br><br>
+  
+  <u>Step 2:</u> <strong>Connect to a Property or Mess</strong><br>
+  - If you <strong>have a code</strong>:Simply send the property or food facility code to the bot. The bot will connect you to the owner automatically. <br>
+  - If you <strong>don't have a code</strong>: Ask the owner or check the property/food listing on the StayEasyVIT website for the code. Enter the code in your chat with the bot.<br><br>
+  
+  <u>Step 3:</u> <strong>Chat Privately</strong><br>
+  - Once connected, you can send messages to the owner directly through the bot.<br>
+  - The bot will relay your messages to the owner, and you’ll receive their replies. <br>
+  - No phone numbers shared—<em>private & secure</em> communication.<br><br>
+  
+  <u>Step 4:</u> <strong>Book Facility</strong><br>
+  - Ask about pricing, availability, or book your place directly.<br><br>
+  
+  <u>Step 5:</u> <strong>End Chat</strong><br>
+  - Stop anytime. Your conversation remains private.<br><br>
+
+  <hr style="margin: 10px 0;">
+  
+  <strong>👨‍💼 For Owners</strong><br>
+  <u>Step 1:</u> Search <strong>@StayEasyVIT_bot</strong> and click <em>Start</em>.<br><br>
+  
+  <u>Step 2:</u> <strong>Register Listing</strong><br>
+  - Send <code>/add YourFacilityName</code> (e.g., <code>/add Krishna Hostel</code>)<br>
+  - You'll get a unique code. Share it with students.<br><br>
+  
+  <u>Step 3:</u> <strong>Handle Inquiries</strong><br>
+  - When a student sends your code to the bot, you will be notified. <br>
+  - The bot will connect you and the student for private chat. <br>
+  - You can answer questions, provide details, and confirm bookings.<br><br>
+  
+  <u>Step 4:</u> <strong>Manage Listing</strong><br>
+  - Use <code>/update</code> or <code>/remove</code><br><br>
+  
+  <u>Step 5:</u> <strong>End Chat</strong><br>
+  - You can end the conversation at any time.
+  - The bot ensures all communication is secure and private.
+</p>
+
+  <button id="closeTelegramBtnProperty" class="close-btn">Close</button>
+  <a id="telegramBotLink" href="https://t.me/StayEasyVIT_bot" target="_blank">Chat with StayEasyVIT Bot</a>
+</div>
+
+
+</div>
+<div class="cards-grid" id="propertiesGrid">    
+<!-- Properties will be loaded here -->
+</div>
+
+<!-- Shown while the properties are being fetched. -->
+
+<div class="loading" id="propertiesLoading">
+<div class="spinner"></div>
+<p>Loading properties...</p>
+</div>
+
+<!-- Message shown if no property matches the filter. -->
+
+<div class="empty-state" id="noProperties" style="display: none;">
+<div class="empty-icon">
+<i class="fas fa-building"></i>
+</div>
+<h3 class="empty-text">No properties found</h3>
+<p>Try adjusting your filters or check back later</p>
+</div>
+</div>
+</div>
+
+<!-- Food Facilities Page -->
+<div class="page" id="food">
+<div class="container">
+<h2 class="section-title">Food Facilities</h2>
+<!-- Filters -->
+<div class="filters-container">
+<div class="filters-row">
+<div class="filter-group">
+<label for="foodTypeFilter">Type</label>
+<select id="foodTypeFilter">
+<option value="">All Types</option>
+<option value="mess">Mess</option>
+<option value="hotel">Hotel/Restaurant</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="foodRatingFilter">Min Rating</label>
+<select id="foodRatingFilter">
+<option value="0">Any Rating</option>
+<option value="3">3+ Stars</option>
+<option value="4">4+ Stars</option>
+<option value="5">5 Stars</option>
+</select>
+</div>
+<button class="filter-btn" onclick="filterFood()">
+<i class="fas fa-filter"></i> Filter
+                    </button>
+</div>
+
+<!-- Food Facilities Telegram Button -->
+<button id="telegramBtnFood" class="telegram-btn">Open Telegram Chat</button>
+
+<!-- Food Facilities Telegram Card -->
+<div id="telegramCardFood" class="telegram-card">
+  <h3>Chat with us on Telegram!</h3>
+  <p style="font-size: 15px; line-height: 1.6;">
+  <strong>📱 For Students</strong><br>
+  <u>Step 1:</u> Search <strong>@StayEasyVIT_bot</strong> on Telegram and click <em>Start</em>.<br><br>
+  
+  <u>Step 2:</u> <strong>Connect to a Property or Mess</strong><br>
+  - If you <strong>have a code</strong>:Simply send the property or food facility code to the bot. The bot will connect you to the owner automatically. <br>
+  - If you <strong>don't have a code</strong>: Ask the owner or check the property/food listing on the StayEasyVIT website for the code. Enter the code in your chat with the bot.<br><br>
+  
+  <u>Step 3:</u> <strong>Chat Privately</strong><br>
+  - Once connected, you can send messages to the owner directly through the bot.<br>
+  - The bot will relay your messages to the owner, and you’ll receive their replies. <br>
+  - No phone numbers shared—<em>private & secure</em> communication.<br><br>
+  
+  <u>Step 4:</u> <strong>Book Facility</strong><br>
+  - Ask about pricing, availability, or book your place directly.<br><br>
+  
+  <u>Step 5:</u> <strong>End Chat</strong><br>
+  - Stop anytime. Your conversation remains private.<br><br>
+
+  <hr style="margin: 10px 0;">
+  
+  <strong>👨‍💼 For Owners</strong><br>
+  <u>Step 1:</u> Search <strong>@StayEasyVIT_bot</strong> and click <em>Start</em>.<br><br>
+  
+  <u>Step 2:</u> <strong>Register Listing</strong><br>
+  - Send <code>/add YourFacilityName</code> (e.g., <code>/add Krishna Hostel</code>)<br>
+  - You'll get a unique code. Share it with students.<br><br>
+  
+  <u>Step 3:</u> <strong>Handle Inquiries</strong><br>
+  - When a student sends your code to the bot, you’ll be notified. <br>
+  - The bot will connect you and the student for private chat. <br>
+  - You can answer questions, provide details, and confirm bookings.<br><br>
+  
+  <u>Step 4:</u> <strong>Manage Listing</strong><br>
+  - Use <code>/update</code> or <code>/remove</code><br><br>
+  
+  <u>Step 5:</u> <strong>End Chat</strong><br>
+  - You can end the conversation at any time.
+  - The bot ensures all communication is secure and private.
+</p>
+  <button id="closeTelegramBtnFood" class="close-btn">Close</button> <br>
+   <a id="telegramBotLink" href="https://t.me/StayEasyVIT_bot" target="_blank">Chat with StayEasyVIT Bot</a>
+</div>
+
+</div>
+
+<div class="cards-grid" id="foodGrid">
+<!-- Food facilities will be loaded here -->
+</div>
+
+<!-- Loading animation. -->
+<div class="loading" id="foodLoading">
+<div class="spinner"></div>
+<p>Loading food facilities...</p>
+</div>
+
+<!-- Shown if no food services match. -->
+<div class="empty-state" id="noFood" style="display: none;">
+<div class="empty-icon">
+<i class="fas fa-utensils"></i>
+</div>
+<h3 class="empty-text">No food facilities found</h3>
+<p>Try adjusting your filters or check back later</p>
+</div>
+</div>
+</div>
+
+
+<!-- Owner Dashboard -->
+ 
+<div class="page" id="ownerDashboard"> <!--Only visible to owner-->
+
+<div class="container">
+<h2 class="section-title">Owner Dashboard</h2>
+<div style="display: flex; gap: 20px; margin-bottom: 30px; justify-content: center; flex-wrap: wrap;">
+<button class="btn-small" onclick="showAddPropertyForm()">
+<i class="fas fa-plus"></i> Add Property
+                </button>
+<button class="btn-small" onclick="showAddFoodForm()">
+<i class="fas fa-plus"></i> Add Food Facility
+                </button>
+</div>
+<div id="ownerProperties">
+    <!-- Shows pending bookings. -->
+     <h3 class="modal-section-title">Pending Bookings</h3>
+  <div id="bookingApprovalContainer" class="cards-grid"></div>
+  <!-- Shows all added properties. -->
+<h3 class="modal-section-title">Your Properties</h3>
+<div class="cards-grid" id="ownerPropertiesGrid">
+<!-- Owner properties will be loaded here -->
+</div>
+
+<!-- If no property addes it show like this -->
+<div class="empty-state" id="noOwnerProperties" style="display: none;">
+<div class="empty-icon">
+<i class="fas fa-building"></i>
+</div>
+<h3 class="empty-text">No properties added yet</h3>
+<p>Click "Add Property" to list your first property</p>
+</div>
+</div>
+
+<!-- Shows all added food facilities. -->
+<div class="mt-20" id="ownerFood">
+<h3 class="modal-section-title">Your Food Facilities</h3>
+<div class="cards-grid" id="ownerFoodGrid">
+<!-- Owner food facilities will be loaded here -->
+</div>
+
+<!-- If no food facility added -->
+<div class="empty-state" id="noOwnerFood" style="display: none;">
+<div class="empty-icon">
+<i class="fas fa-utensils"></i>
+</div>
+<h3 class="empty-text">No food facilities added yet</h3>
+<p>Click "Add Food Facility" to list your first food service</p>
+</div>
+</div>
+</div>
+</div>
+
+
+<!-- Student Dashboard -->
+<div class="page" id="studentDashboard"> <!-- only visible to student-->
+<div class="container">
+<h2 class="section-title">Student Dashboard</h2>
+<div id="studentRatings">
+<h3 class="modal-section-title">Your Ratings &amp; Reviews</h3>
+
+<div class="cards-grid" id="studentRatingsGrid">
+<!-- Student ratings will be loaded here -->
+</div>
+<div class="empty-state" id="noRatings" style="display: none;">
+<div class="empty-icon">
+<i class="fas fa-star"></i>
+</div>
+<h3 class="empty-text">No ratings yet</h3>
+<p>Start exploring and rating properties and food facilities</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Modals (pop up boxex)-->
+
+<!-- Add Property Modal -->
+
+<div class="modal" id="addPropertyModal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('addPropertyModal')">×</span>
+<h2 class="modal-title">Add Property</h2>
+
+<!--Form for adding property-->
+<form id="addPropertyForm">
+<div class="form-group">
+<label for="propertyTitle">Title</label>
+<input id="propertyTitle" placeholder="e.g., Sunshine Hostel" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="propertyType">Type</label>
+<select id="propertyType" required="">
+<option value="">Select type</option>
+<option value="hostel">Hostel</option>
+<option value="pg">PG</option>
+<option value="flat">Flat</option>
+</select>
+</div>
+<div class="form-group">
+<label for="propertyDescription">Description</label>
+<textarea id="propertyDescription" placeholder="Describe your property..." required="" rows="4"></textarea>
+</div>
+<div class="form-group">
+<label for="propertyAddress">Address</label>
+<textarea id="propertyAddress" placeholder="Full address with landmark" required="" rows="3"></textarea>
+</div>
+<div class="form-group">
+<label for="propertyRent">Monthly Rent (₹)</label>
+<input id="propertyRent" placeholder="e.g., 8000" required="" type="number"/>
+</div>
+<div class="form-group">
+<label for="propertyAmenities">Amenities (comma-separated)</label>
+<input id="propertyAmenities" placeholder="Wi-Fi, AC, Parking, etc." type="text"/>
+</div>
+<div class="form-group">
+<label for="propertyContact">Contact Number</label>
+<input id="propertyContact" placeholder="e.g., 9876543210" required="" type="tel"/>
+</div>
+<div class="form-group">
+<label>Property Images</label>
+<div class="upload-area" id="propertyUploadArea" onclick="document.getElementById('propertyImages').click()">
+<div class="upload-icon">
+<i class="fas fa-cloud-upload-alt"></i>
+</div>
+<p class="upload-text">Click to upload images or drag and drop</p>
+<p class="upload-subtext">Max 32MB per image</p>
+<input accept="image/*" id="propertyImages" multiple="" style="display: none;" type="file"/>
+</div>
+<div class="preview-grid" id="propertyPreviewGrid"></div>
+</div>
+<button class="btn" type="submit">
+<i class="fas fa-plus"></i> Add Property
+                </button>
+</form>
+</div>
+</div>
+
+<!-- Add Food Modal -->
+<div class="modal" id="addFoodModal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('addFoodModal')">×</span>
+<h2 class="modal-title">Add Food Facility</h2>
+<form id="addFoodForm">
+<div class="form-group">
+<label for="foodName">Name</label>
+<input id="foodName" placeholder="e.g., Tasty Bites Mess" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="foodFacilityType">Type</label>
+<select id="foodFacilityType" required="">
+<option value="">Select type</option>
+<option value="mess">Mess</option>
+<option value="hotel">Hotel/Restaurant</option>
+</select>
+</div>
+<div class="form-group">
+<label for="foodDescription">Description</label>
+<textarea id="foodDescription" placeholder="Describe your food facility..." required="" rows="4"></textarea>
+</div>
+<div class="form-group">
+<label for="foodAddress">Address</label>
+<textarea id="foodAddress" placeholder="Full address with landmark" required="" rows="3"></textarea>
+</div>
+<div class="form-group">
+<label for="foodMenu">Menu/Specialties</label>
+<textarea id="foodMenu" placeholder="List popular dishes, meal plans, etc." rows="3"></textarea>
+</div>
+<div class="form-group">
+<label for="foodPricing">Pricing</label>
+<input id="foodPricing" placeholder="e.g., ₹120/meal, ₹3000/month" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="foodContact">Contact Number</label>
+<input id="foodContact" placeholder="e.g., 9876543210" required="" type="tel"/>
+</div>
+<div class="form-group">
+<label>Food Facility Images</label>
+<div class="upload-area" id="foodUploadArea" onclick="document.getElementById('foodImages').click()">
+<div class="upload-icon">
+<i class="fas fa-cloud-upload-alt"></i>
+</div>
+<p class="upload-text">Click to upload images or drag and drop</p>
+<p class="upload-subtext">Max 32MB per image</p>
+<input accept="image/*" id="foodImages" multiple="" style="display: none;" type="file"/>
+</div>
+<div class="preview-grid" id="foodPreviewGrid"></div>
+</div>
+<button class="btn" type="submit">
+<i class="fas fa-plus"></i> Add Food Facility
+                </button>
+</form>
+</div>
+</div>
+
+<!-- Rating Modal -->
+<div class="modal" id="ratingModal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('ratingModal')">×</span>
+<h2 class="modal-title" id="ratingModalTitle">Rate Property</h2>
+<form id="ratingForm">
+<div class="form-group">
+<label>Rating</label>
+<div class="rating-input">
+<span class="star" data-rating="1">★</span>
+<span class="star" data-rating="2">★</span>
+<span class="star" data-rating="3">★</span>
+<span class="star" data-rating="4">★</span>
+<span class="star" data-rating="5">★</span>
+</div>
+</div>
+<div class="form-group">
+<label for="reviewText">Review (Optional)</label>
+<textarea id="reviewText" placeholder="Share your experience..." rows="4"></textarea>
+</div>
+<button class="btn" type="submit">
+<i class="fas fa-star"></i> Submit Rating
+                </button>
+</form>
+</div>
+</div>
+
+
+<!-- Property Details Modal -->
+<div class="modal" id="propertyDetailsModal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('propertyDetailsModal')">×</span>
+<div id="propertyDetailsContent">
+<!-- Property details will be loaded here -->
+</div>
+</div>
+</div>
+
+<!-- Food Details Modal -->
+<div class="modal" id="foodDetailsModal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('foodDetailsModal')">×</span>
+<div id="foodDetailsContent">
+<!-- Food details will be loaded here -->
+</div>
+</div>
+</div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+<!-- Booking Modal -->
+<div class="modal" id="bookingModal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('bookingModal')">×</span>
+<h2 class="modal-title">Temporary Booking</h2>
+<div class="modal-body">
+<p>By booking, you agree to the following terms:</p>
+<ul>
+<li>- This is a temporary booking.</li>
+<li>- You must visit the facility before the selected confirmation date.</li>
+<li>- If not confirmed, the booking will be automatically cancelled.</li>
+</ul>
+<div class="form-group">
+<label for="confirmationDate">Select Confirmation Date</label>
+<input id="confirmationDate" required="" type="date"/>
+</div>
+<button class="btn" onclick="confirmBooking()">Confirm Booking</button>
+</div>
+</div>
+</div>
+
+<!-- Booking Modal -->
+<!-- <div id="bookingModal" class="modal" style="display: none;">
+  <div class="modal-content">
+    <span class="close" onclick="document.getElementById('bookingModal').style.display='none';">&times;</span>
+    <h2 class="modal-title">Temporary Booking</h2>
+    <div class="modal-body">
+      <p>By booking, you agree to the following terms:</p>
+      <ul>
+        <li>This is a temporary booking.</li>
+        <li>You must visit the facility before the confirmation date.</li>
+        <li>If not confirmed, booking will be automatically cancelled.</li>
+      </ul>
+      <div class="form-group">
+        <label for="confirmationDate">Select Confirmation Date</label>
+        <input type="date" id="confirmationDate" required>
+      </div>
+      <button class="btn" onclick="confirmBooking()">Confirm Booking</button>
+    </div>
+  </div>
+</div> -->
+
+<script src="script.js"></script>
+</body>
+</html>
